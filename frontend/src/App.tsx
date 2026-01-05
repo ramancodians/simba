@@ -3,7 +3,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Chat from "./pages/Chat";
-import Data from "./pages/data";
+import Data from "./pages/Data";
 import DataUpload from "./pages/data/upload";
 import DataView from "./pages/data/view";
 import { isAuthenticated } from "./utils/auth";

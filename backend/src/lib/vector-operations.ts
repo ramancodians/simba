@@ -143,11 +143,78 @@ export class ConversationService {
 // Utility functions for embeddings
 export class EmbeddingUtils {
   static async generateEmbedding(text: string): Promise<number[]> {
-    // This is a placeholder - integrate with your preferred embedding service
-    // Examples: OpenAI, Cohere, local models, etc.
-    throw new Error(
-      "Implement embedding generation with your preferred service"
-    );
+    const gKey = process.env.GOOGLE_API_KEY;
+    if (gKey) {
+      // Use Google Generative Language API v1beta2 embedding endpoint
+      // Model discovered in the workspace: "models/embedding-gecko-001"
+      const baseUrl = `https://generativelanguage.googleapis.com/v1beta2/models/embedding-gecko-001:embedText?key=${gKey}`;
+
+      const res = await fetch(baseUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text }),
+      });
+
+      if (!res.ok) {
+        const bodyText = await res.text();
+        throw new Error(`Google embedding request failed: ${res.status} ${bodyText}`);
+      }
+
+      const data = await res.json();
+
+      // Try several likely response shapes returned by Google's embedText
+      const embedding =
+        data.embedding ||
+        data.embeddings?.[0]?.embedding ||
+        data.output?.[0]?.embedding ||
+        data.outputs?.[0]?.embedding ||
+        data.result?.embedding ||
+        data.result?.embeddings?.[0] ||
+        null;
+
+      if (embedding && Array.isArray(embedding)) {
+        return embedding as number[];
+      }
+
+      // Some responses may return nested arrays
+      const possible = data?.embeddings || data?.outputs || data?.result || null;
+      if (Array.isArray(possible) && possible[0]) {
+        const first = possible[0];
+        if (Array.isArray(first)) return first as number[];
+        if (Array.isArray(first?.embedding)) return first.embedding as number[];
+      }
+
+      throw new Error("Invalid embedding response from Google API");
+    }
+
+    // Fallback to OpenAI embeddings
+    const apiKey = process.env.OPENAI_API_KEY;
+    const model = process.env.OPENAI_EMBEDDING_MODEL || "text-embedding-3-small";
+
+    if (!apiKey) {
+      throw new Error("OPENAI_API_KEY or GOOGLE_API_KEY is not set in environment");
+    }
+
+    const res = await fetch("https://api.openai.com/v1/embeddings", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({ model, input: text }),
+    });
+
+    if (!res.ok) {
+      const body = await res.text();
+      throw new Error(`Embedding request failed: ${res.status} ${body}`);
+    }
+
+    const data = await res.json();
+    if (!data || !data.data || !data.data[0] || !data.data[0].embedding) {
+      throw new Error("Invalid embedding response from provider");
+    }
+
+    return data.data[0].embedding as number[];
   }
 
   static cosineSimilarity(a: number[], b: number[]): number {

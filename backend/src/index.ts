@@ -1,3 +1,4 @@
+import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -24,7 +25,7 @@ app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 app.use(config.api.prefix, apiRouter);
 
 // Health check endpoint
-app.get("/", (req, res) => {
+app.get("/", (_req, res) => {
   res.json({
     message: "Simba Beer Backend API",
     version: "1.0.0",

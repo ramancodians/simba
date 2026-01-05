@@ -53,7 +53,7 @@ export class AuthService {
       role: user.role,
     };
 
-    return jwt.sign(payload, config.jwt.secret, {
+    return (jwt.sign as any)(payload, config.jwt.secret, {
       expiresIn: config.jwt.expiresIn,
       issuer: "simba-beer-api",
       audience: "simba-beer-app",
@@ -65,7 +65,7 @@ export class AuthService {
    */
   static verifyToken(token: string): JWTPayload {
     try {
-      return jwt.verify(token, config.jwt.secret, {
+      return (jwt.verify as any)(token, config.jwt.secret, {
         issuer: "simba-beer-api",
         audience: "simba-beer-app",
       }) as JWTPayload;

@@ -8,7 +8,7 @@ interface DashboardProps {
 }
 
 function Dashboard({ onLogout }: DashboardProps) {
-  const { data, isLoading, error: queryError } = useUserInfo();
+  const { data: _data, isLoading, error: queryError } = useUserInfo();
   const error = queryError
     ? (queryError as any).message || "Failed to load user data"
     : "";
@@ -24,7 +24,7 @@ function Dashboard({ onLogout }: DashboardProps) {
   }
 
   // Try to get cached user data
-  const cachedData = getUserData();
+  void getUserData();
 
   // Mock data for dashboard stats
   const stats = [

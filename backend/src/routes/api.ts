@@ -2,6 +2,7 @@ import { Router } from "express";
 import { authRouter } from "./auth.js";
 import uploadRouter from "./upload.js";
 import { authenticateToken } from "../middleware/auth.js";
+import chatRouter from "./chat.js";
 
 export const apiRouter = Router();
 
@@ -11,8 +12,11 @@ apiRouter.use("/auth", authRouter);
 // Upload routes
 apiRouter.use("/upload", uploadRouter);
 
+// Chat route (RAG)
+apiRouter.use("/chat", chatRouter);
+
 // Health check endpoint
-apiRouter.get("/health", (req, res) => {
+apiRouter.get("/health", (_req, res) => {
   res.json({
     status: "OK",
     timestamp: new Date().toISOString(),
@@ -23,7 +27,7 @@ apiRouter.get("/health", (req, res) => {
 });
 
 // System info endpoint
-apiRouter.get("/info", (req, res) => {
+apiRouter.get("/info", (_req, res) => {
   res.json({
     name: "Simba Beer API",
     version: "1.0.0",
@@ -34,24 +38,24 @@ apiRouter.get("/info", (req, res) => {
 });
 
 // Test endpoints for development
-apiRouter.get("/test", (req, res) => {
+apiRouter.get("/test", (_req, res) => {
   res.json({
     message: "Test endpoint working",
-    query: req.query,
+    query: _req.query,
     timestamp: new Date().toISOString(),
   });
 });
 
-apiRouter.post("/test", (req, res) => {
+apiRouter.post("/test", (_req, res) => {
   res.json({
     message: "POST test endpoint working",
-    body: req.body,
+    body: _req.body,
     timestamp: new Date().toISOString(),
   });
 });
 
 // Demo users endpoint (development only)
-apiRouter.get("/demo-users", (req, res) => {
+apiRouter.get("/demo-users", (_req, res) => {
   if (process.env.NODE_ENV === "production") {
     return res.status(404).json({
       error: "Not found",

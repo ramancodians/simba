@@ -26,7 +26,7 @@ export const uploads = multer({
     bucket: "ssda",
     acl: "public-read",
     contentType: multerS3.AUTO_CONTENT_TYPE,
-    key: (request: Request, file: Express.Multer.File, cb: any) => {
+    key: (request: any, file: any, cb: any) => {
       const filePath = `simba/${moment().format("DD-MMM-YYYY")}_${uniqueId()}/${
         file.originalname
       }`;

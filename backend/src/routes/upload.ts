@@ -13,7 +13,7 @@ router.post(
         return res.status(400).json({ error: "No file uploaded" });
       }
 
-      const file = req.file as Express.MulterS3.File;
+      const file = req.file as any;
 
       res.json({
         message: "File uploaded successfully",
@@ -42,7 +42,7 @@ router.post(
         return res.status(400).json({ error: "No files uploaded" });
       }
 
-      const files = req.files as Express.MulterS3.File[];
+      const files = req.files as any[];
 
       const uploadedFiles = files.map((file) => ({
         originalName: file.originalname,
