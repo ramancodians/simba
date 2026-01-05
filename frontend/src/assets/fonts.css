@@ -1,0 +1,122 @@
+/* Simba Beer Brand Fonts */
+
+/* 
+  NOTE: Download and place the following font files in src/assets/fonts/:
+  
+  Druk Wide fonts:
+  - DrukWide-Medium.woff2
+  - DrukWide-MediumItalic.woff2
+  - DrukWide-Bold.woff2
+  - DrukWide-BoldItalic.woff2
+  
+  Stolzl fonts:
+  - Stolzl-Thin.woff2
+  - Stolzl-Light.woff2
+  - Stolzl-Book.woff2
+  - Stolzl-Regular.woff2
+  - Stolzl-Medium.woff2
+  - Stolzl-Bold.woff2
+  
+  These fonts can be purchased from:
+  - Druk Wide: https://commercialtype.com/catalog/druk/druk_wide
+  - Stolzl: https://www.myfonts.com/fonts/latinotype/stolzl/
+  
+  For development, you can use fallback fonts:
+  - Druk Wide fallback: 'Impact', 'Arial Black', sans-serif
+  - Stolzl fallback: 'Helvetica Neue', 'Arial', sans-serif
+*/
+
+/* Druk Wide - For Titles and Headings */
+@font-face {
+  font-family: 'Druk Wide';
+  src: url('./fonts/DrukWide-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Druk Wide';
+  src: url('./fonts/DrukWide-MediumItalic.woff2') format('woff2');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Druk Wide';
+  src: url('./fonts/DrukWide-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Druk Wide';
+  src: url('./fonts/DrukWide-BoldItalic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Stolzl - For Paragraphs and Copy */
+@font-face {
+  font-family: 'Stolzl';
+  src: url('./fonts/Stolzl-Thin.woff2') format('woff2');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Stolzl';
+  src: url('./fonts/Stolzl-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Stolzl';
+  src: url('./fonts/Stolzl-Book.woff2') format('woff2');
+  font-weight: 350;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Stolzl';
+  src: url('./fonts/Stolzl-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Stolzl';
+  src: url('./fonts/Stolzl-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Stolzl';
+  src: url('./fonts/Stolzl-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Fallback Fonts for Development */
+body {
+  font-family: 'Stolzl', 'Helvetica Neue', 'Arial', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6, 
+.heading,
+.font-heading {
+  font-family: 'Druk Wide', 'Impact', 'Arial Black', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}

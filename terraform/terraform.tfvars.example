@@ -1,0 +1,27 @@
+# AWS Configuration
+aws_region = "us-east-1"
+project_name = "simba-beer"
+environment = "production"
+
+# Network Configuration
+vpc_cidr = "10.0.0.0/16"
+availability_zones = ["us-east-1a", "us-east-1b"]
+enable_nat_gateway = true
+
+# Database Configuration
+db_instance_class = "db.t4g.small"
+db_allocated_storage = 20
+db_max_allocated_storage = 100
+db_name = "simba_beer_db"
+db_username = "simba_app_user"
+db_password = "your-secure-database-password-here"
+db_backup_retention_period = 7
+
+# ECS Configuration
+ecs_cpu = "512"
+ecs_memory = "1024"
+ecs_desired_count = 2
+app_port = 3001
+
+# Optional: SSL Certificate ARN for HTTPS
+# ssl_certificate_arn = "arn:aws:acm:us-east-1:123456789012:certificate/12345678-1234-1234-1234-123456789012"
